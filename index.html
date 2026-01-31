@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>For Sondos ❤️</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      height: 100vh;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      font-family: Arial, sans-serif;
+      overflow: hidden;
+    }
+
+    .box {
+      background: white;
+      padding: 32px 26px;
+      border-radius: 24px;
+      text-align: center;
+      box-shadow: 0 18px 45px rgba(0,0,0,0.25);
+      max-width: 90%;
+      position: relative;
+    }
+
+    h1 {
+      color: #ff4d6d;
+      margin-bottom: 28px;
+      font-size: 22px;
+      line-height: 1.6;
+    }
+
+    button {
+      padding: 12px 28px;
+      font-size: 17px;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      margin: 10px;
+      transition: transform 0.25s ease, opacity 0.3s ease;
+    }
+
+    #yes {
+      background: #ff4d6d;
+      color: white;
+    }
+
+    #no {
+      background: #eee;
+      position: absolute;
+    }
+
+    .shake {
+      animation: shake 0.35s;
+    }
+
+    @keyframes shake {
+      0% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      50% { transform: translateX(5px); }
+      75% { transform: translateX(-5px); }
+      100% { transform: translateX(0); }
+    }
+
+    .emoji {
+      position: fixed;
+      font-size: 28px;
+      animation: float 2.8s linear forwards;
+    }
+
+    @keyframes float {
+      0% { opacity: 1; transform: translateY(0); }
+      100% { opacity: 0; transform: translateY(-260px); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="box" id="box">
+    <h1>My dear Sondos…<br>Would you like to be my Valentine 💖</h1>
+    <button id="yes">Yes ❤️</button>
+    <button id="no">No 😅</button>
+  </div>
+
+<audio id="noSound" src="https://assets.mixkit.co/sfx/preview/mixkit-click-error-1110.mp3"></audio>
+
+<script>
+  const noBtn = document.getElementById("no");
+  const yesBtn = document.getElementById("yes");
+  const box = document.getElementById("box");
+  const noSound = document.getElementById("noSound");
+
+  let noScale = 1;
+  let yesScale = 1;
+
+  function moveNo() {
+    noSound.currentTime = 0;
+    noSound.play();
+
+    // vibration (mobile)
+    if (navigator.vibrate) {
+      navigator.vibrate(120);
+    }
+
+    // shake first
+    noBtn.classList.add("shake");
+
+    // fade effect
+    noBtn.style.opacity = 0.4;
+
+    setTimeout(() => {
+      noBtn.classList.remove("shake");
+      noBtn.style.opacity = 1;
+
+      // move button
+      const padding = 120;
+      const x = Math.random() * (window.innerWidth - padding);
+      const y = Math.random() * (window.innerHeight - padding);
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+
+      // resize buttons
+      noScale -= 0.15;
+      yesScale += 0.15;
+      noBtn.style.transform = `scale(${Math.max(noScale, 0.25)})`;
+      yesBtn.style.transform = `scale(${yesScale})`;
+
+      createAngryEmoji();
+    }, 300);
+  }
+
+  noBtn.addEventListener("mouseover", moveNo);
+  noBtn.addEventListener("click", moveNo);
+  noBtn.addEventListener("touchstart", moveNo);
+
+  yesBtn.addEventListener("click", () => {
+    box.innerHTML = `
+      <h1>You had no choice 😌❤️</h1>
+      <p>بحبك يا سندس ❤️</p>
+    `;
+    setInterval(createHeart, 180);
+  });
+
+  function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "emoji";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * window.innerWidth + "px";
+    heart.style.bottom = "0px";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 3000);
+  }
+
+  function createAngryEmoji() {
+    const angry = document.createElement("div");
+    angry.className = "emoji";
+    angry.innerHTML = "😡🔥";
+    angry.style.left = Math.random() * window.innerWidth + "px";
+    angry.style.bottom = "0px";
+    document.body.appendChild(angry);
+    setTimeout(() => angry.remove(), 2800);
+  }
+</script>
+
+</body>
+</html>
